@@ -5,6 +5,12 @@ Versioning is semver; pre-1.0 releases may break.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
+### Fixed
+
+- `jj_agent_list` preserves a failed workspace query's diagnostic and exit status.
+
 ### Documentation
 
 - README: new "Coming from `git worktree`?" section with a subcommand mapping table (git worktree → jj workspace → this plugin) plus caveats (colocated-repo extras are not git worktrees; `jj workspace update-stale` for cross-workspace resync).

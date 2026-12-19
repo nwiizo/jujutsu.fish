@@ -190,6 +190,7 @@ jj_agent <name> [-r <rev>] [-e <editor>] [--tmux]
 #   jj:<name> via OSC 0.
 
 jj_agent_list
+# A failed jj query preserves stderr and its exit code. An empty list returns 1.
 #   Tabular dirty/clean view of every workspace. Dirty is yellow,
 #   clean is green; the NAME column auto-sizes.
 

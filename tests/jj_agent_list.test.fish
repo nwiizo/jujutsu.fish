@@ -1,5 +1,17 @@
 source (status dirname)/test_helper.fish
 
+function __jt_list_failure
+    __jt_reset
+    function jj
+        echo 'repository unavailable' >&2
+        return 42
+    end
+    jj_agent_list
+    test $status -eq 42
+end
+
+@test "A failed workspace query keeps the jj exit status" (__jt_list_failure) $status -eq 0
+
 function __test_given_jj_is_missing_when_jj_agent_list_runs_then_it_returns_127
     __jt_reset
 

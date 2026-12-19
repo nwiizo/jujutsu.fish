@@ -29,7 +29,8 @@ function jj_agent_done --description 'Close out an agent workspace: summarize, o
 
     # Validate: workspace must exist. `jj workspace list -T name` prints
     # one name per line.
-    set -l known (jj workspace list -T 'name ++ "\n"' 2>/dev/null)
+    set -l known (jj workspace list -T 'name ++ "\n"')
+    or return $status
     contains -- $name $known; or begin
         __jujutsu_fish_err "unknown workspace: $name"
         return 1

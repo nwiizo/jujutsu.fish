@@ -19,7 +19,8 @@ function jj_agent_diff --description 'Diff two agent workspaces against each oth
     set -l a $argv[1]
     set -l b $argv[2]
 
-    set -l known (jj workspace list -T 'name ++ "\n"' 2>/dev/null)
+    set -l known (jj workspace list -T 'name ++ "\n"')
+    or return $status
     for wname in $a $b
         contains -- $wname $known; or begin
             __jujutsu_fish_err "unknown workspace: $wname"

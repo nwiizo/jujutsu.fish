@@ -25,7 +25,8 @@ function jj_agent_prune --description 'Forget agent workspaces whose @ is empty 
         name ++ "\t" ++
         if(target.empty(), "empty", "nonempty") ++ "\n"
     '
-    set -l rows (jj workspace list -T "$template" 2>/dev/null)
+    set -l rows (jj workspace list -T "$template")
+    or return $status
     test (count $rows) -eq 0; and begin
         __jujutsu_fish_err 'no workspaces found'
         return 1

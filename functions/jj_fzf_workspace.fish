@@ -15,7 +15,9 @@ function jj_fzf_workspace --description 'Pick a workspace via fzf and cd into it
     # picker so the user cannot select a broken entry.
 
     set -l names
-    for line in (jj workspace list 2>/dev/null)
+    set -l workspaces (jj workspace list)
+    or return $status
+    for line in $workspaces
         set -a names (string split -m1 ':' -- $line)[1]
     end
     test (count $names) -eq 0; and begin
